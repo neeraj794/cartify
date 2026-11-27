@@ -1,22 +1,20 @@
 import React from 'react'
-import { NavLink } from 'react-router'
+import { NavLink, useLocation } from 'react-router'
 import cartifyLogo from '../../assets/images/cartify_logo.png'
+import AdminNavbar from '../Admin/AdminNavbar'
+import UserNavbar from '../User/UserNavbar'
 
 const Navbar = () => {
+    const location = useLocation()
+    let path = location.pathname
     return (
         <>
             <div className="navbar">
                 <div className="logo">
                     <img src={cartifyLogo} alt="Cartify" />
                 </div>
-                <div className="links">
-                    <ul>
-                        <li><NavLink to="/adminportal/">HOME</NavLink></li>
-                        <li><NavLink to="/adminportal/products">PRODUCTS</NavLink></li>
-                        <li><NavLink to="/adminportal/users">USERS</NavLink></li>
-                        <li><NavLink to="/">LOGOUT</NavLink></li>
-                    </ul>
-                </div>
+                <AdminNavbar/>
+                <UserNavbar/>
             </div>
         </>
     )

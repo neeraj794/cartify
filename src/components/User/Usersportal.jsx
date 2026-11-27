@@ -1,9 +1,19 @@
 import React from 'react'
+import Navbar from './Navbar'
+import { Route, Routes } from 'react-router'
+import Home from './../Home'
+import Product from './../Product'
+import ViewMore from './../../pages/ViewMore'
 
 const Usersportal = () => {
   return (
     <>
-      
+      <Navbar />
+      <Routes>
+        <Route element={<Home />} path='/' />
+        <Route element={<Product />} path='/products' />
+        <Route element={<ViewMore />} path='/viewmore/:id' />
+      </Routes>
     </>
   )
 }
