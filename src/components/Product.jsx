@@ -1,8 +1,10 @@
 import React, { useEffect, useState } from 'react'
 import axios from 'axios'
-import { useNavigate } from 'react-router'
+import { useLocation, useNavigate } from 'react-router'
 
 const Product = () => {
+  let locaationobj = useLocation()
+  let bool = locaationobj.pathname.startsWith('/adminportal')
   const [products, setProducts] = useState([])
   const [category, setCategory] = useState('All')
   const fetchapi = async () => {
@@ -25,22 +27,26 @@ const Product = () => {
     category === 'All'
       ? products
       : products.filter(
-          (product) =>
-            product.category?.toLowerCase() === category.toLowerCase()
-        )
+        (product) =>
+          product.category?.toLowerCase() === category.toLowerCase()
+      )
 
   const navigate = useNavigate()
   const handleViewmoreBtn = (id) => {
-    navigate(`/adminportal/viewmore/${id}`)
+    if (bool) {
+      navigate(`/adminportal/viewmore/${id}`)
+    } else {
+      navigate(`/usersportal/viewmore/${id}`)
+    }
   }
   return (
     <>
       <div className="product">
         <div className="head">
           <h1>{category === 'All' ? 'All Products' : category}</h1>
-          <button onClick={() => navigate('/adminportal/addproducts')}>
+          {bool && <button onClick={() => navigate('/adminportal/addproducts')}>
             Add Product
-          </button>
+          </button>}
         </div>
         <div className="categories">
           {categories.map((item) => (

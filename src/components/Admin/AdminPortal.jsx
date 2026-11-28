@@ -13,7 +13,7 @@ const AdminPortal = () => {
         <>
             <Navbar />
             <Routes>
-                <Route element={<Home />} path='/' />
+                <Route element={<Home role="admin" />} path='/' />
                 <Route element={<Product />} path='/products' />
                 <Route element={<ViewMore />} path='/viewmore/:id' />
                 <Route element={<AddProduct />} path='/addproducts' />

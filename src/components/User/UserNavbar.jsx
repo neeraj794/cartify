@@ -7,6 +7,7 @@ const UserNavbar = () => {
             <div className="links">
                 <ul>
                     <li><NavLink to="/usersportal/">HOME</NavLink></li>
+                    <li><NavLink to="/usersportal/about">ABOUT</NavLink></li>
                     <li><NavLink to="/usersportal/products">PRODUCTS</NavLink></li>
                     <li><NavLink to="/usersportal/carts">CARTS</NavLink></li>
                 </ul>

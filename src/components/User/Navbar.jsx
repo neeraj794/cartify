@@ -7,14 +7,16 @@ import UserNavbar from '../User/UserNavbar'
 const Navbar = () => {
     const location = useLocation()
     let path = location.pathname
+    let bool = path.startsWith('/adminportal')
     return (
         <>
             <div className="navbar">
                 <div className="logo">
                     <img src={cartifyLogo} alt="Cartify" />
                 </div>
-                <AdminNavbar/>
-                <UserNavbar/>
+                <>
+                {bool ?  <AdminNavbar/> : <UserNavbar/>}
+                </>
             </div>
         </>
     )

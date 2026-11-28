@@ -1,9 +1,11 @@
 import axios from 'axios'
 import React, { useEffect, useState } from 'react'
-import { useNavigate, useParams } from 'react-router'
+import { useLocation, useNavigate, useParams } from 'react-router'
 import { toast } from 'react-toastify'
 
 const ViewMore = () => {
+  const locationobj = useLocation()
+  let bool = locationobj.pathname.startsWith('/adminportal')
   let params = useParams()
   let paramId = params.id
   let [oneproduct, setOneProduct] = useState({})
@@ -26,12 +28,23 @@ const ViewMore = () => {
       toast.warn('Product is not Deleted')
     }
   }
+  let handleClose = () => {
+    if (bool) {
+      navigate('/adminportal/products')
+    } else {
+      navigate('/usersportal/products')
+    }
+  }
+  
+  let handleCart = () => {
+
+  }
   return (
     <>
       <div className="viewmore">
         <div className="card">
           <div className="close">
-            <button onClick={() => navigate('/adminportal/products')}>❌</button>
+            <button onClick={handleClose}>❌</button>
           </div>
           <div className="left">
             <div className="category">{category}</div>
@@ -50,7 +63,7 @@ const ViewMore = () => {
               <div className="price">{Math.floor(price * 92.65)}.00/-</div>
             </div>
           </div>
-          <button onClick={handleDelete}>DELETE</button>
+          {bool ?  <button onClick={handleDelete}>DELETE</button> :  <button onClick={handleCart}>ADD TO CART</button>}
         </div>
       </div>
     </>
