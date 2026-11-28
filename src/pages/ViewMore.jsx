@@ -36,8 +36,8 @@ const ViewMore = () => {
     }
   }
   
-  let handleCart = () => {
-
+  let handleCart = (id) => {
+navigate(`/usersportal/addcarts/${paramId}`)
   }
   return (
     <>
