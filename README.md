@@ -1,183 +1,290 @@
 # Cartify
 
-Cartify is a React-based ecommerce administration interface. It provides an admin login screen and pages for browsing products, filtering by category, adding and deleting products, and managing user records.
+Cartify is a responsive React and Vite e-commerce demo with separate customer and administrator experiences. It uses JSON Server as a local mock API for products, users, and shopping-cart records.
 
-> **Development/demo project:** The frontend uses a local JSON Server API. Authentication and user data handling are not production-ready; see [Security and limitations](#security-and-limitations).
+The application supports product browsing and filtering, product details, customer cart operations, admin product management, and admin user management. Authentication is frontend/demo-only and the project is not ready for production use.
 
 ## Features
 
-- Admin and user login views on the landing page
-- Admin dashboard with links to the product area
-- Product listing with category filters
-- Product detail view and product deletion
-- Add-product form
-- User list, add-user form, and user deletion
-- Responsive layouts for desktop, tablet, and mobile
-- Toast notifications for user feedback
+### Customer experience
 
-## Technology
+- Switch between the admin and user login forms on the landing page
+- Browse products by category
+- Open a product detail page
+- Add products to a cart
+- Increase or decrease cart quantities
+- Remove items from the cart
+- View the calculated cart subtotal
+- Read the Cartify About page
 
-- React 19
-- React Router
-- Vite
-- Axios
-- Material UI icons
-- React Toastify
-- JSON Server for local mock API data
+### Administrator experience
+
+- Log in with a fixed demo admin credential
+- View a store dashboard
+- Browse and filter products
+- Add new products
+- View and delete products
+- View registered users
+- Add users
+- Delete users
+
+### Shared UI
+
+- Role-specific navigation
+- Cartify logo and responsive layouts
+- Toast notifications for success, errors, and warnings
+- A placeholder forgot-password page
+- A fallback page for unknown routes
+
+## Technology stack
+
+| Area | Technology |
+| --- | --- |
+| UI | React 19 |
+| Routing | React Router |
+| Build tool | Vite 8 |
+| HTTP client | Axios |
+| Styling | Custom CSS |
+| Icons | Material UI Icons |
+| Notifications | React Toastify |
+| Mock API | JSON Server |
+| Code quality | ESLint |
+
+## Application routes
+
+### Public routes
+
+| Route | Component | Description |
+| --- | --- | --- |
+| `/` | `Landingpage` | Login switcher for admin and customer accounts |
+| `/forget` | `ForgotPassword` | Placeholder forgot-password screen |
+| `/*` | `Pagenotfound` | Fallback for unmatched routes |
+
+### Customer routes
+
+| Route | Component | Description |
+| --- | --- | --- |
+| `/usersportal/` | `Home` | Customer welcome page |
+| `/usersportal/products` | `Product` | Product catalog and category filters |
+| `/usersportal/viewmore/:id` | `ViewMore` | Product details and add-to-cart action |
+| `/usersportal/addcarts/:id` | `AddCarts` | Confirm and add a product to the cart |
+| `/usersportal/carts` | `Carts` | Cart items, quantities, and subtotal |
+| `/usersportal/about` | `About` | Cartify information and values |
+
+### Administrator routes
+
+| Route | Component | Description |
+| --- | --- | --- |
+| `/adminportal/` | `Home` | Admin dashboard |
+| `/adminportal/products` | `Product` | Product catalog and add-product action |
+| `/adminportal/viewmore/:id` | `ViewMore` | Product details and delete action |
+| `/adminportal/addproducts` | `AddProduct` | Create a product |
+| `/adminportal/users` | `Users` | User table and delete actions |
+| `/adminportal/addusers` | `AddUsers` | Register a user in JSON Server |
 
 ## Requirements
 
-- Node.js supported by Vite 8 (Node.js `20.19+` or `22.12+`)
+- Node.js `20.19+` or `22.12+` for Vite 8
 - npm
-- A terminal
+- Two terminal sessions for local development
 
-Check your installed versions:
+Check the local versions:
 
 ```bash
 node --version
 npm --version
 ```
 
-## Installation and local development
+## Installation
 
-1. Clone the repository and enter the project directory:
+Clone the repository and install dependencies:
 
-   ```bash
-   git clone <repository-url>
-   cd cartify
-   ```
+```bash
+git clone <repository-url>
+cd cartify
+npm install
+```
 
-2. Install the frontend dependencies:
+## Run locally
 
-   ```bash
-   npm install
-   ```
+Start JSON Server on port `4000`:
 
-3. Start the local API in a separate terminal. The project expects JSON Server on port `4000`, using `src/jsondata/appdata.json` as its database:
+```bash
+npx json-server --watch src/jsondata/appdata.json --port 4000
+```
 
-   ```bash
-   npx json-server --watch src/jsondata/appdata.json --port 4000
-   ```
+JSON Server is included as a development dependency in `package.json`.
 
-   JSON Server is not currently listed in `package.json`. If `npx` cannot find it, add it as a development dependency:
+In a second terminal, start Vite:
 
-   ```bash
-   npm install --save-dev json-server
-   ```
+```bash
+npm run dev
+```
 
-4. Start the Vite development server in another terminal:
+Open the URL printed by Vite, normally `http://localhost:5173`.
 
-   ```bash
-   npm run dev
-   ```
+Both processes must remain running: the React application calls `http://localhost:4000` directly.
 
-5. Open the local URL printed by Vite (normally `http://localhost:5173`).
+## Demo credentials
 
-Keep both the API and frontend servers running while using the app. The frontend currently sends requests directly to `http://localhost:4000`.
+The admin login uses fixed values in `src/components/Admin/Adminlogin.jsx`:
 
-## Available scripts
+- Email: `Admin@gmail.com`
+- Password: `Admin@123`
+
+Customer accounts are read from the `users` collection. A user can log in with a matching email and password from `src/jsondata/appdata.json`, or add a new account through the admin user form.
+
+> Replace demo records and credentials before sharing the project. Never use real passwords or personal data in the local JSON file.
+
+## Mock API
+
+The API database is [`src/jsondata/appdata.json`](src/jsondata/appdata.json). JSON Server exposes each top-level collection as an endpoint.
+
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| `GET` | `/products` | Retrieve all products |
+| `GET` | `/products/:id` | Retrieve one product |
+| `POST` | `/products` | Add a product |
+| `DELETE` | `/products/:id` | Delete a product |
+| `GET` | `/users` | Retrieve all users |
+| `POST` | `/users` | Add a user |
+| `DELETE` | `/users/:id` | Delete a user |
+| `GET` | `/carts` | Retrieve cart records |
+| `POST` | `/carts` | Add a cart record |
+| `PATCH` | `/carts/:id` | Update cart quantity |
+| `DELETE` | `/carts/:id` | Remove a cart record |
+
+### Product data
+
+Products use `title`, `price`, `description`, `category`, `image`, and `rating`. `rating` contains `rate` and `count`.
+
+The supported category values are:
+
+- `men's clothing`
+- `jewelery`
+- `electronics`
+- `women's clothing`
+
+### Cart data
+
+Cart records contain `productId`, `title`, `price`, `image`, and `quantity`. Adding an existing product increments its quantity instead of creating a duplicate cart record.
+
+### Price display
+
+Product and cart prices are stored in the mock data as USD-like numeric values. The UI currently converts them to Indian rupees with a fixed `92.65` multiplier and displays rounded integer values.
+
+## Available npm scripts
 
 | Command | Description |
 | --- | --- |
 | `npm run dev` | Start the Vite development server |
 | `npm run build` | Create the production bundle in `dist/` |
-| `npm run preview` | Preview the production bundle locally |
+| `npm run preview` | Preview the production build locally |
 | `npm run lint` | Run ESLint across the project |
-
-## Application routes
-
-| Route | Page |
-| --- | --- |
-| `/` | Landing page with Admin and User login views |
-| `/adminportal/` | Admin dashboard |
-| `/adminportal/products` | Product listing and category filters |
-| `/adminportal/addproducts` | Add a product |
-| `/adminportal/viewmore/:id` | View or delete a product |
-| `/adminportal/users` | User list and delete actions |
-| `/adminportal/addusers` | Add a user |
-| `/forget` | Forgot-password placeholder |
-| Any unmatched route | Not-found page |
-
-## Local API
-
-The app expects a JSON Server API at `http://localhost:4000`.
-
-| Method | Endpoint | Used for |
-| --- | --- | --- |
-| `GET` | `/products` | Load products |
-| `GET` | `/products/:id` | Load product details |
-| `POST` | `/products` | Add a product |
-| `DELETE` | `/products/:id` | Delete a product |
-| `GET` | `/users` | Load users |
-| `POST` | `/users` | Add a user |
-| `DELETE` | `/users/:id` | Delete a user |
-
-The database file is `src/jsondata/appdata.json`. JSON Server exposes each top-level array as a collection endpoint. The app uses these fields:
-
-- **Product:** `id`, `title`, `price`, `description`, `category`, `image`, and `rating` (`rate` and `count`)
-- **User:** `id`, `firstname`, `surname`, `phone`, `email`, `password`, `dob`, and `place`
-
-When adapting the data, keep the collection names (`products` and `users`) and field names consistent with the forms and components.
-Before publishing the repository, replace any real user records in this file with synthetic demo data. Never commit personal information or real passwords.
 
 ## Project structure
 
 ```text
 cartify/
-├── public/                 # Static public assets
+├── public/
 ├── src/
-│   ├── assets/images/      # Images used by the app
+│   ├── assets/
+│   │   └── images/
 │   ├── components/
-│   │   ├── Admin/          # Admin portal, login, product/user forms and list
-│   │   ├── User/           # Navbar and user login view
-│   │   ├── Home.jsx        # Admin dashboard
-│   │   ├── Landingpage.jsx # Login landing page
-│   │   ├── Product.jsx     # Product listing and category filtering
-│   │   └── Pagenotfound.jsx
+│   │   ├── Admin/
+│   │   │   ├── Adminlogin.jsx
+│   │   │   ├── AdminNavbar.jsx
+│   │   │   ├── AdminPortal.jsx
+│   │   │   ├── AddProduct.jsx
+│   │   │   ├── AddUsers.jsx
+│   │   │   └── Users.jsx
+│   │   ├── User/
+│   │   │   ├── AddCarts.jsx
+│   │   │   ├── Carts.jsx
+│   │   │   ├── Navbar.jsx
+│   │   │   ├── UserNavbar.jsx
+│   │   │   ├── Userlogin.jsx
+│   │   │   └── Usersportal.jsx
+│   │   ├── Home.jsx
+│   │   ├── Landingpage.jsx
+│   │   ├── Pagenotfound.jsx
+│   │   └── Product.jsx
 │   ├── jsondata/
-│   │   └── appdata.json    # Local JSON Server data
+│   │   └── appdata.json
 │   ├── pages/
+│   │   ├── About.jsx
 │   │   ├── ForgotPassword.jsx
 │   │   └── ViewMore.jsx
-│   ├── App.css             # App-wide and page-specific styles
-│   ├── App.jsx             # Top-level routes
-│   └── main.jsx            # React entry point and providers
+│   ├── App.css
+│   ├── App.jsx
+│   └── main.jsx
+├── eslint.config.js
 ├── index.html
 ├── package.json
 └── vite.config.js
 ```
 
+## Architecture and data flow
+
+`src/main.jsx` mounts the React application inside `BrowserRouter` and configures the shared toast container.
+
+`src/App.jsx` defines public, customer, and admin route groups. `AdminPortal` and `Usersportal` each provide nested routes and role-specific navigation.
+
+Product and cart pages communicate with JSON Server through Axios. There is no global state store or backend session; page state is local React state, and cart/user/product records persist only in `appdata.json`.
+
+The `Navbar` component determines the navigation type from the current URL, allowing the same shell to render admin or customer links.
+
 ## Styling
 
-Page styling is in `src/App.css`. The existing class names are used for page-specific layouts and color palettes. Update those selectors to customize the appearance without changing the React component structure.
+Most application styles are maintained in [`src/App.css`](src/App.css). It contains the landing, dashboard, catalog, product details, user management, cart, About, and shared navigation styles.
 
-## Security and limitations
+Public images and the Cartify logo are stored in `public/` and [`src/assets/images/`](src/assets/images/).
 
-- The admin login is currently implemented in the frontend and is not server-side authentication. Do not treat it as access control or publish real credentials.
-- The User login and forgot-password page are placeholders and are not connected to an authentication API.
-- JSON Server is intended for local development, not as a production backend.
-- User records include passwords in the local JSON data model. Do not store real passwords or personal information there or commit them to a public repository. Production authentication should use a secure backend and properly hashed passwords.
-- The API URL is hard-coded to `http://localhost:4000`; configure a production API before deployment.
-- The product list uses a fixed category list, and its displayed price applies a fixed conversion multiplier. Update these behaviors before using the app for real commerce.
+## Current limitations
+
+- Login credentials are checked in the browser and are not protected or server-validated.
+- The forgot-password page is only a placeholder.
+- The app has no real checkout or payment flow.
+- JSON Server is for local development and is not a production database.
+- Data is stored in a shared local JSON file rather than per-user sessions.
+- Passwords and personal fields are stored in plain text in the demo JSON data.
+- API and conversion URLs/values are hard-coded in components.
+- The frontend does not provide a secure authorization guard; routes can be opened directly.
+- Some add and update flows include basic error handling, but not every network edge case is covered.
+- Product prices and stock ratings use demo/mock values.
 
 ## Troubleshooting
 
-### Products or users do not load
+### JSON Server does not start
 
-- Confirm JSON Server is running on port `4000`.
-- Open `http://localhost:4000/products` or `http://localhost:4000/users` directly to check the API.
-- Confirm `src/jsondata/appdata.json` is valid JSON and includes the expected collections.
+Confirm that port `4000` is available and that the database file is valid JSON:
 
-### The frontend cannot reach the API
+```bash
+npx json-server --watch src/jsondata/appdata.json --port 4000
+```
 
-- Start the API and Vite in separate terminals.
-- Check that the API is using port `4000`; the current frontend URL is hard-coded.
-- Check the browser console and terminal output for request or JSON parsing errors.
+### Products, users, or carts do not load
+
+- Keep JSON Server running on port `4000`
+- Verify `http://localhost:4000/products`, `/users`, and `/carts`
+- Restart JSON Server after manually editing `appdata.json`
+- Check the browser developer console for Axios or CORS errors
 
 ### Dependency or Node.js errors
 
-- Use a Node.js version supported by Vite 8.
-- Remove and reinstall dependencies only if the install is incomplete: `npm install`.
+Use a supported Node.js version and reinstall dependencies if needed:
+
+```bash
+npm install
+```
+
+### Reset demo data
+
+Stop JSON Server and restore or edit `src/jsondata/appdata.json`, then start JSON Server again.
+
+## Production recommendations
+
+Before deploying Cartify, replace JSON Server and client-side credential checks with a secure backend. Add password hashing, server-side authentication, authorization, database-backed cart ownership, validated API inputs, environment-based API URLs, real checkout/payment integration, and appropriate privacy and retention controls.
 
 ## License
 
