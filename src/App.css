@@ -2973,6 +2973,297 @@ button {
         }
     }
 
+    /* Global responsive safeguards for the existing page structure */
+    html,
+    body,
+    #root {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    html {
+        overflow-x: hidden;
+    }
+
+    body {
+        overflow-x: hidden;
+    }
+
+    img,
+    svg,
+    video,
+    canvas {
+        max-width: 100%;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+        max-width: 100%;
+    }
+
+    @media (max-width: 1024px) {
+        .landing-page .container {
+            width: min(72%, 680px);
+        }
+
+        .home-page {
+            padding-inline: 24px;
+        }
+
+        .product-container,
+        .cart-layout,
+        .about-hero,
+        .about-story,
+        .about-values,
+        .about-cta {
+            max-width: 100%;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .landing-page {
+            min-height: 100vh;
+            min-height: 100dvh;
+            height: auto;
+            padding: 24px 16px;
+        }
+
+        .landing-page .container {
+            width: min(92%, 560px);
+            height: auto;
+            min-height: 560px;
+            padding: 18px 0;
+            gap: 18px;
+        }
+
+        .landing-page .container .btnbox {
+            height: 58px;
+            width: min(70%, 280px);
+            margin: 12px auto;
+        }
+
+        .landing-page .container .form-box {
+            width: min(88%, 430px);
+            padding: 16px;
+        }
+
+        .landing-page .container .forgot-password {
+            width: min(88%, 430px);
+            margin-top: 0;
+        }
+
+        .navbar {
+            width: 100%;
+        }
+
+        .navbar .logo img {
+            width: 150px;
+            height: 64px;
+        }
+
+        .home-page,
+        .about-page,
+        .cart-page,
+        .add-cart-page,
+        .product {
+            width: 100%;
+        }
+
+        .product .head,
+        .users .head,
+        .add-users .head,
+        .add-products .head {
+            width: 100%;
+        }
+
+        .display-users,
+        .cart-items,
+        .cart-summary,
+        .add-cart-card,
+        .viewmore .card {
+            max-width: 100%;
+        }
+
+        .add-products,
+        .add-users,
+        .viewmore,
+        .users {
+            width: 100%;
+        }
+    }
+
+    @media (max-width: 600px) {
+        .landing-page {
+            padding: 12px;
+        }
+
+        .landing-page .container {
+            width: 100%;
+            min-height: calc(100vh - 24px);
+            min-height: calc(100dvh - 24px);
+            border-radius: 12px;
+            justify-content: center;
+        }
+
+        .landing-page .container .btnbox {
+            width: min(82%, 260px);
+        }
+
+        .landing-page .container .form-box,
+        .landing-page .container .forgot-password {
+            width: calc(100% - 28px);
+        }
+
+        .landing-page .container .form-box form {
+            max-width: 100%;
+        }
+
+        .navbar {
+            position: relative;
+            z-index: 20;
+        }
+
+        .navbar .logo {
+            justify-content: center;
+        }
+
+        .navbar .logo img {
+            width: 138px;
+            height: 58px;
+        }
+
+        .navbar .links ul {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .navbar .links ul li {
+            min-width: 0;
+            text-align: center;
+        }
+
+        .navbar .links ul li a {
+            width: 100%;
+            text-align: center;
+        }
+
+        .home-page {
+            padding-inline: 12px;
+        }
+
+        .product-container {
+            padding-inline: 12px;
+        }
+
+        .product .head {
+            align-items: center;
+        }
+
+        .product .categories {
+            overflow-x: auto;
+            flex-wrap: nowrap;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .product .categories button {
+            flex: 0 0 auto;
+        }
+
+        .cart-layout {
+            grid-template-columns: 1fr;
+        }
+
+        .cart-header,
+        .cart-item,
+        .cart-summary,
+        .add-cart-card,
+        .viewmore .card,
+        .about-hero,
+        .about-story,
+        .about-values,
+        .about-cta {
+            width: 100%;
+            max-width: 100%;
+        }
+
+        .cart-item {
+            grid-template-columns: 72px minmax(0, 1fr) auto;
+        }
+
+        .cart-item-image {
+            width: 72px;
+            height: 72px;
+        }
+
+        .cart-item-details,
+        .cart-summary,
+        .about-hero__copy,
+        .about-story__content,
+        .viewmore .card .right {
+            min-width: 0;
+        }
+
+        .add-cart-card {
+            grid-template-columns: 1fr;
+        }
+
+        .add-cart-image {
+            width: 100%;
+            max-width: 260px;
+            margin-inline: auto;
+        }
+
+        .add-products .formbox,
+        .add-users .form-box {
+            width: 100%;
+        }
+
+        .display-users {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+    }
+
+    @media (max-width: 380px) {
+        .landing-page .container .btnbox {
+            height: 52px;
+            width: 80%;
+        }
+
+        .landing-page .container .form-box {
+            padding: 12px;
+        }
+
+        .landing-page .container .form-box input,
+        .landing-page .container .form-box button {
+            padding: 12px;
+            font-size: 0.95rem;
+        }
+
+        .navbar .links ul {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .cart-item {
+            grid-template-columns: 64px minmax(0, 1fr);
+        }
+
+        .cart-quantity,
+        .cart-item-total,
+        .cart-remove-button {
+            grid-column: 2;
+            justify-self: start;
+        }
+
+        .viewmore .card .box {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+    }
+
     .display-users {
         padding: 6px;
         margin: 0 auto;
