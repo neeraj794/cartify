@@ -3,25 +3,49 @@ import React, { useEffect, useState } from 'react'
 import { useLocation, useNavigate, useParams } from 'react-router'
 import { toast } from 'react-toastify'
 
+const API_URL = 'http://localhost:4000'
+
 const ViewMore = () => {
   const locationobj = useLocation()
   let bool = locationobj.pathname.startsWith('/adminportal')
   let params = useParams()
   let paramId = params.id
   let [oneproduct, setOneProduct] = useState({})
-  let fetchSingleProduct = async () => {
-    let product_response = await axios.get(`http://localhost:4000/products/${paramId}`)
-    setOneProduct(product_response.data)
-  }
+  const [loading, setLoading] = useState(true)
+  const [adding, setAdding] = useState(false)
+
   useEffect(() => {
+    let isMounted = true
+
+    const fetchSingleProduct = async () => {
+      try {
+        const response = await axios.get(`${API_URL}/products/${paramId}`)
+        if (isMounted) {
+          setOneProduct(response.data)
+        }
+      } catch {
+        if (isMounted) {
+          toast.error('Unable to load this product')
+        }
+      } finally {
+        if (isMounted) {
+          setLoading(false)
+        }
+      }
+    }
+
     fetchSingleProduct()
-  }, [])
-  let { id, title, price, description, category, image, rating } = oneproduct
+    return () => {
+      isMounted = false
+    }
+  }, [paramId])
+
+  let { title, price, description, category, image, rating } = oneproduct
   const navigate = useNavigate()
   let handleDelete = async () => {
     let bool = confirm('Do you want to Delete this product')
     if (bool) {
-      await axios.delete(`http://localhost:4000/products/${paramId}`)
+      await axios.delete(`${API_URL}/products/${paramId}`)
       toast.info('Product is deleted')
       navigate('/adminportal/products')
     } else {
@@ -35,10 +59,46 @@ const ViewMore = () => {
       navigate('/usersportal/products')
     }
   }
-  
-  let handleCart = (id) => {
-navigate(`/usersportal/addcarts/${paramId}`)
+
+  const handleCart = async () => {
+    if (!oneproduct.id) {
+      return
+    }
+
+    setAdding(true)
+    try {
+      const response = await axios.get(`${API_URL}/carts`)
+      const existingItem = response.data.find(
+        (item) => String(item.productId) === String(oneproduct.id)
+      )
+
+      if (existingItem) {
+        await axios.patch(`${API_URL}/carts/${existingItem.id}`, {
+          quantity: Number(existingItem.quantity || 1) + 1
+        })
+      } else {
+        await axios.post(`${API_URL}/carts`, {
+          productId: String(oneproduct.id),
+          title: oneproduct.title,
+          price: Number(oneproduct.price),
+          image: oneproduct.image,
+          quantity: 1
+        })
+      }
+
+      toast.success('Added to your cart')
+      navigate('/usersportal/carts')
+    } catch {
+      toast.error('Unable to add this product to your cart')
+    } finally {
+      setAdding(false)
+    }
   }
+
+  if (loading) {
+    return <main className="viewmore"><p className="cart-message">Loading product...</p></main>
+  }
+
   return (
     <>
       <div className="viewmore">
@@ -63,7 +123,13 @@ navigate(`/usersportal/addcarts/${paramId}`)
               <div className="price">{Math.floor(price * 92.65)}.00/-</div>
             </div>
           </div>
-          {bool ?  <button onClick={handleDelete}>DELETE</button> :  <button onClick={handleCart}>ADD TO CART</button>}
+          {bool ? (
+            <button onClick={handleDelete}>DELETE</button>
+          ) : (
+            <button type="button" disabled={adding} onClick={handleCart}>
+              {adding ? 'ADDING...' : 'ADD TO CART'}
+            </button>
+          )}
         </div>
       </div>
     </>

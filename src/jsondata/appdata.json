@@ -25,18 +25,6 @@
       }
     },
     {
-      "id": "4",
-      "title": "Mens Casual Slim Fit",
-      "price": 15.99,
-      "description": "The color could be slightly different between on the screen and in practice. / Please note that body builds vary by person, therefore, detailed size information should be reviewed below on the product description.",
-      "category": "men's clothing",
-      "image": "https://fakestoreapi.com/img/71YXzeOuslL._AC_UY879_t.png",
-      "rating": {
-        "rate": 2.1,
-        "count": 430
-      }
-    },
-    {
       "id": "5",
       "title": "John Hardy Women's Legends Naga Gold & Silver Dragon Station Chain Bracelet",
       "price": 695,
@@ -283,12 +271,28 @@
       "id": "rBhuwf25lZo"
     },
     {
-      "productId": "4",
+      "productId": null,
       "title": "Mens Casual Slim Fit",
       "price": 15.99,
       "image": "https://fakestoreapi.com/img/71YXzeOuslL._AC_UY879_t.png",
       "quantity": 7,
       "id": "KT6Lfbi_MwU"
+    },
+    {
+      "productId": "5",
+      "title": "John Hardy Women's Legends Naga Gold & Silver Dragon Station Chain Bracelet",
+      "price": 695,
+      "image": "https://fakestoreapi.com/img/71pWzhdJNwL._AC_UL640_QL65_ML3_t.png",
+      "quantity": 5,
+      "id": "2w0Ll5XCOGU"
+    },
+    {
+      "productId": "16",
+      "title": "Lock and Love Women's Removable Hooded Faux Leather Moto Biker Jacket",
+      "price": 29.95,
+      "image": "https://fakestoreapi.com/img/81XH0e8fefL._AC_UY879_t.png",
+      "quantity": 1,
+      "id": "fIzn89rdEKo"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
